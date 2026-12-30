@@ -20,7 +20,19 @@ The easiest way to get these plugins is [AutoPlugin II](https://github.com/ONElu
 
 ## Install
 
-Download the zip from **Releases** and follow the README.txt in it.
+1. Download **bl2perf-0.9.0-beta1.zip** from [Releases](https://github.com/marksmytime/bl2perf/releases) and copy `bl2perf.suprx` to `ur0:tai/`
+2. Add these two lines at the end of `ur0:tai/config.txt` (if there is a `ux0:tai/config.txt`, your Vita uses that one instead):
+
+   ```
+   *PCSE00383
+   ur0:tai/bl2perf.suprx
+   ```
+
+3. In VitaGrafix, set Borderlands 2 to 720x408
+4. Restart the Vita
+5. In the game, set the clocks to 500/222/222/166 with PSVshell and save them for this game
+
+To remove it, take the two lines out again and restart.
 
 ## Good to know
 
