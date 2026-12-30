@@ -1,0 +1,62 @@
+bl2perf 0.9.0 beta 1 - source code
+===================================
+A taiHEN plugin that makes Borderlands 2 on the PS Vita run faster (US version PCSE00383, update 1.09).
+Unofficial fan work, not connected to the makers of the game. It contains no game files.
+
+This was an experiment, and I am not working on it any more. The source code is here for anyone who wants to use it
+or continue it. Licence: see LICENSE.txt.
+
+
+BUILD
+-----
+Needs Windows with PowerShell and VitaSDK (https://vitasdk.org). Set the environment variable VITASDK, then:
+
+   bl2perf/build.ps1
+
+Result: bl2perf/build/bl2perf.suprx. Keep the four folders next to each other, the files include each other.
+
+
+WHAT IS WHERE
+-------------
+bl2perf/src     start and stop, version check, off.txt, log (perf.c), the game's settings changed in memory (config.c),
+                and the list of what is switched on in the release (release.h)
+bl2tick/src     main thread: what need not be updated every frame
+bl2prof/src     render thread: HUD, shader values, helper thread for draw calls, sharper picture
+bl2samp/include header of a measuring plugin that is not part of the release
+
+In use (REL_LIST in release.h):
+  main thread    throttle, skelthrottle, skelfar, skelobj   far or unseen characters and objects are updated less often
+                 worldidle, partrest, gunrest, inerttick,   things at rest or out of sight cost less
+                 moverskip
+                 compskip, cucquiet, cucskel, cucfast,      component updates that change nothing are left out,
+                 cucprefetch, fdlfast                       the rest is done faster
+                 lootray, lootrescue, rayfast               floor test of loot, loot that fell through the ground
+                 hudlite, streamslow                        HUD and texture loading in smaller portions
+                 netskip                                    no network work while nobody is connected
+                 gcmenu                                     garbage collection while the game is paused
+                 governor                                   cuts more while the game is slow, less while it is fast
+  render thread  farcull                                    objects that cover only a few pixels are not drawn
+                 hudlive, hudfast                           the HUD is recorded and replayed
+                 unifast, gxmq                              cheaper shader values, draw calls made by a helper thread
+                 sharp                                      sharpens the 720x408 picture
+                 novsync                                    no waiting for the display
+                 fbfix                                      memory for the 720x408 screen buffers (white sheets on relics)
+
+Everything else in the source is a test or a dropped idea (frame generation in framegen.c, for example). It is compiled
+out of the release. Many of these did not help or felt worse; the comments say what was measured.
+
+
+GOOD TO KNOW
+------------
+- Addresses are for one game program only (module NID 0x8440E1AE). perf.c checks it and does nothing with any other.
+  For another version, or a changed eboot.bin, every address has to be found again.
+- Address in the comments = 0x81000000 + offset in segment 0.
+- Any hook that keeps a pointer to a game object must drop it in forget_world() (bl2tick/src/forget.c). Without that
+  the game crashes on "save and quit".
+- Comments name recordings and notes (sess..., benchmarks/..., re/hot-code.md, docs/...). Those are not included.
+
+
+THANKS
+------
+yifanlu and others for taiHEN, the VitaSDK team, Electry for PSVshell and VitaGrafix, GrapheneCt for PSVshell Plus,
+xerpi for libvita2d (two of its shaders are in bl2prof/src/fgshaders.h, see libvita2d-LICENSE.txt).
