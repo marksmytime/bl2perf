@@ -1,6 +1,6 @@
 # bl2perf
 
-A plugin that makes **Borderlands 2 on the PS Vita** run faster. Unofficial fan work, not connected to the makers of the game. It contains no game files.
+An unofficial plugin that makes **Borderlands 2 on the PS Vita** run faster.
 
 | Average FPS (lowest 5-second average) | Thousand Cuts, fight | Sanctuary, walking |
 |---|---|---|

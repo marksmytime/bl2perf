@@ -1,7 +1,6 @@
 bl2perf 0.9.0 beta 1 - source code
 ===================================
-A taiHEN plugin that makes Borderlands 2 on the PS Vita run faster (US version PCSE00383, update 1.09).
-Unofficial fan work, not connected to the makers of the game. It contains no game files.
+An unofficial taiHEN plugin that makes Borderlands 2 on the PS Vita run faster (US version PCSE00383, update 1.09).
 
 This was an experiment, and I am not working on it any more. The source code is here for anyone who wants to use it
 or continue it. Licence: see LICENSE.txt.
